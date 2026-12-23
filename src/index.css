@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Midnight-blue base instead of pure black. */
+  --color-ink-950: #0a0f24;
+  --color-ink-900: #0e1430;
+  --color-ink-800: #141b3d;
+  --color-ink-700: #1c2550;
+  --color-ink-600: #2a3570;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-flow: flow 1.6s linear infinite;
+  --animate-blob1: blob1 22s ease-in-out infinite;
+  --animate-blob2: blob2 28s ease-in-out infinite;
+  --animate-blob3: blob3 32s ease-in-out infinite;
+  --animate-shine: shine 6s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes flow {
+  from { background-position: 200% 0; }
+  to { background-position: 0 0; }
+}
+@keyframes blob1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18vw, 12vh) scale(1.15); }
+}
+@keyframes blob2 {
+  0%, 100% { transform: translate(0, 0) scale(1.1); }
+  50% { transform: translate(-16vw, 18vh) scale(0.9); }
+}
+@keyframes blob3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(10vw, -14vh) scale(1.2); }
+}
+@keyframes shine {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--color-ink-950);
+  color-scheme: dark;
+}
+
+body {
+  @apply font-sans text-slate-300 antialiased;
+}
+
+::selection {
+  background: rgb(129 140 248 / 0.35);
+  color: white;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #c4b5fd 0%, #93c5fd 35%, #67e8f9 65%, #6ee7b7 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shine);
+}
+
+/* Glassy card with a spotlight that follows the pointer (see SpotlightCard). */
+.card {
+  @apply relative rounded-2xl border border-white/[0.09] bg-white/[0.045] backdrop-blur-md transition-[border-color,background-color,transform] duration-300;
+  --x: 50%;
+  --y: 50%;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--x) var(--y), rgb(129 140 248 / 0.16), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  background: radial-gradient(300px circle at var(--x) var(--y), rgb(103 232 249 / 0.55), transparent 50%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card:hover::before,
+.card:hover::after {
+  opacity: 1;
+}
+.card:hover {
+  @apply bg-white/[0.06];
+}
+
+.chip {
+  @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-0.5 font-mono text-[11px] text-slate-200;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%);
+}
+
+.flow-line {
+  background-image: linear-gradient(90deg, rgb(129 140 248 / 0.15) 0%, rgb(103 232 249 / 0.95) 50%, rgb(129 140 248 / 0.15) 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-flow);
+}
+.flow-line-v {
+  background-image: linear-gradient(180deg, rgb(129 140 248 / 0.15) 0%, rgb(103 232 249 / 0.95) 50%, rgb(129 140 248 / 0.15) 100%);
+  background-size: 100% 200%;
+  animation: flow-v 1.6s linear infinite;
+}
+@keyframes flow-v {
+  from { background-position: 0 200%; }
+  to { background-position: 0 0; }
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}
